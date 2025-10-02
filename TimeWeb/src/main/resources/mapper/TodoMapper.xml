@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--关联绑定-->
+<mapper namespace="com.example.demo.mapper.TodoMapper">
+    <select id="listTodo" resultType="Todo">
+        SELECT * FROM tb_todo where id=#{id} ORDER BY todoId limit #{pageSize} offset #{offset}
+    </select>
+
+    <select id="countAll" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM tb_todo where id=#{id}
+    </select>
+
+    <insert id="addTodo">
+        INSERT INTO tb_todo (id,todoName,timeType,timeNum,setDay,setTime) VALUES (#{id},#{todoName},#{timeType},#{timeNum},#{setDay},#{setTime})
+    </insert>
+
+    <delete id="deleteTodo">
+        DELETE FROM tb_todo WHERE todoId=#{todoId}
+    </delete>
+
+    <update id="updateTodo">
+        UPDATE tb_todo SET todoName=#{todoName},timeType=#{timeType},timeNum=#{timeNum},setDay=#{setDay},setTime=#{setTime} WHERE todoId=#{todoId}
+    </update>
+
+    <select id="findByTodoId" resultType="Todo">
+        SELECT * FROM tb_todo WHERE todoId=#{todoId}
+    </select>
+
+</mapper>

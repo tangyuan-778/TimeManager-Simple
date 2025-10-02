@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--关联绑定-->
+<mapper namespace="com.example.demo.mapper.UserMapper">
+    <select id="findAll" resultType="User">
+        SELECT * FROM tb_user
+    </select>
+    <select id="findUser" resultType="User">
+        SELECT * FROM tb_user WHERE account=#{account} AND password=#{password}
+    </select>
+
+    <insert id="register">
+        INSERT INTO tb_user (account,username,password,headImage,sign) VALUES (#{account},#{username},#{password},#{headImage},#{sign})
+    </insert>
+
+    <update id="update">
+        UPDATE tb_user SET username=#{username},sign=#{sign} WHERE id=#{id}
+    </update>
+</mapper>

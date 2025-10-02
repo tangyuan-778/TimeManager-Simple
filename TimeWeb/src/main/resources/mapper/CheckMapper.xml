@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--关联绑定-->
+<mapper namespace="com.example.demo.mapper.CheckMapper">
+    <select id="listCheck" resultType="Check">
+        SELECT * FROM tb_check where id=#{id} ORDER BY checkId limit #{pageSize} offset #{offset}
+    </select>
+
+    <select id="countAll" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM tb_check where id=#{id}
+    </select>
+
+    <insert id="addCheck">
+        INSERT INTO tb_check (id,checkName,checkType,alertHour,alertMinute) VALUES (#{id},#{checkName},#{checkType},#{alertHour},#{alertMinute})
+    </insert>
+
+    <delete id="deleteCheck">
+        DELETE FROM tb_check WHERE checkId=#{checkId}
+    </delete>
+
+    <update id="updateCheck">
+        UPDATE tb_check SET checkName=#{checkName},checkType=#{checkType},alertHour=#{alertHour},alertMinute=#{alertMinute} WHERE checkId=#{checkId}
+    </update>
+
+    <select id="findByCheckId" resultType="Check">
+        SELECT * FROM tb_check WHERE checkId=#{checkId}
+    </select>
+
+</mapper>

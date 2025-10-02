@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--关联绑定-->
+<mapper namespace="com.example.demo.mapper.StaticsMapper">
+
+    <select id="listCheckStatics" resultType="CheckStatics">
+        SELECT * FROM v_cs WHERE id=#{id} AND checkDate=#{checkDate} ORDER BY sId limit #{pageSize} offset #{offset}
+    </select>
+
+    <insert id="addCheckStatics">
+        INSERT INTO tb_checkstatics (id,checkId,checkDate,checkTime) VALUES (#{id},#{checkId},#{checkDate},#{checkTime})
+    </insert>
+
+    <delete id="deleteCheckStatics">
+        DELETE FROM tb_checkstatics WHERE sId=#{sId}
+    </delete>
+
+    <select id="listTodoStatics" resultType="TodoStatics">
+        SELECT *,endTime-startTime as once FROM v_ts WHERE id=#{id} AND todoDate=#{todoDate} ORDER BY sId
+    </select>
+
+    <insert id="addTodoStatics">
+        INSERT INTO tb_todostatics (id,todoId,todoDate,startTime,endTime) VALUES (#{id},#{todoId},#{todoDate},#{startTime},#{endTime})
+    </insert>
+
+    <select id="countAll" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM v_cs WHERE id=#{id} AND checkDate=#{checkDate}
+    </select>
+
+</mapper>
